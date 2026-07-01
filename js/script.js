@@ -1,4 +1,4 @@
-let ciudad = document.getElementById("ciudad");
+var ciudad = document.getElementById("ciudad");
 var btnClima = document.getElementById("btnClima");
 var mensaje = document.getElementById("mensaje");
 var resultados = document.getElementById("resultados");
@@ -37,9 +37,13 @@ function obtenerLat(url1){
             console.log(respuesta)
             return respuesta.json();
         })
-        .then (function(resultados){
-            var latitud = resultados.latitude;
-            var longitud = resultados.longitude;
+        .then (function(data){
+            if(!data.results || data.results.length === 0){
+                mensaje.textContent = "No se encontró la ciudad";
+                return;
+            }
+            var latitud = data.results[0].latitude;
+            var longitud = data.results[0].longitude;
             var url2 = URL_2 + "forecast?latitude=" + latitud + "&longitude=" + longitud + "&current_weather=true";
             obtenerClima(url2);
         })
@@ -56,11 +60,16 @@ btnClima.addEventListener("click", function(){
 });
 
 function mostrarClima(clima){
-    var tajeta = className("resultados");
-
-    var info = createElementById("h3");
-    info.textContent = clima.current_weather.temperature + " - " + clima.current_weather.windspeed + " - " + clima.current_weather.weathercode;
-
-    tarjeta = appendChild(info);
-    resultados = appendChild(tarjeta);
+    var tarjeta = document.createElement("div");
+    tarjeta.className = "clima";
+    var temp = document.createElement("h3");
+    temp.textContent = "Temperatura:  " + clima.current_weather.temperature + "°C";
+    var viento = document.createElement("p");
+    viento.textContent = "Viento: " + clima.current_weather.windspeed + " km/h";
+    var codigo = document.createElement("p");
+    codigo.textContent = "Código clima: " + clima.current_weather.weathercode;
+    tarjeta.appendChild(temp);
+    tarjeta.appendChild(viento);
+    tarjeta.appendChild(codigo);
+    resultados.appendChild(tarjeta);
 }

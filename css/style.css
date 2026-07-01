@@ -64,6 +64,10 @@ button:hover{
 
 .clima{
     font-size: 14px;
+    background-color: white;
+    padding: 15px 20px;
+    margin: 15px 0;
+    max-width: 280px;
 }
 
 .nav-desktop{
